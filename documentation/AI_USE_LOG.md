@@ -737,3 +737,15 @@ When finished, return:
 9. git status confirming no tracked source/code files were modified.
 
 Do not reinterpret the scientific results yet. Just run and report the finalized pipeline.
+
+Prompt: 
+
+"Now there aren't too many mathematical equations for this project, what I mainly want to accomplish is similar to your general rendering. I would like to eliminate overengineering from this, it should be a very simplistic design that doesn't include too many technical things, minimal softwares needed. I like the 7-tab layout you've got, that's exactly what i want to do. 
+
+Here’s what I want to accomplish here. 
+1. I want a large scale animation. Here is what it should include.
+   1. At each step of the pipeline - first molecular vis of reference structures
+   2. then arrow to enumeration (animation of different functional groups/pf subs added to functional handles)
+	3.	then an MD visualization of pocket binding/docking, with the option to click through
+
+Then a sort of synthetic route visualization per compound similar to ASKCOS's legacy web browser method of decision tree visualization for each top 5 lead candidate. What's your obsession with blue and teal colors - Keep it as a standard light/dark theme, with ability to go from light mode to dark mode, and linked documentation, AI use log, research journal, protocols, things like that."
