@@ -1,0 +1,102 @@
+ASKCOS route verification
+
+The audit compared the site's route data with the public search records under
+https://github.com/dhruvss/TBI/tree/57ddff8120529591b315e32abfbbb0166dcec9cd/synthesis/askcos
+The sources were askcos_master_summary.md and each of the five compound directories' routes_summary.md and raw_mcts_response.json. No new searches were run.
+
+Compound     Chemical nodes    Reaction nodes    Returned    Complete    Leaf occurrences    Reactions shown
+AC-5216               2,244             3,344         200         200                 910    4
+A3                      628               829         200         200               1,170    4
+A7                      516               697           0           0                   0    3 separate one-step branches
+A8                      570               737         200         200                 873    3
+A15                     622               904         200         200               1,088    5 (longest chain 4)
+
+For each saved pathway the audit resolved the directed edges through uuid2smiles and node_dict. All 800 graphs had one root corresponding to the intended target, and their edges were present in the raw search graph. All 4,041 leaf occurrences resolved to chemicals marked terminal with purchase_price above zero. The leaf count includes repeated materials across paths. The route totals match the raw stats, the master table, the candidate summaries and the site’s comparison CSV. Counts describe returned predictions. They do not establish independent experimental routes or current vendor availability.
+
+The audit reconstructed the reaction SMILES from the precursor and product indices in structures.js. All 19 displayed reaction records matched the individual summaries. The 16 records across AC-5216, A3, A8 and A15 also matched the complete reaction sets in each first returned pathway. Each record has the expected product-to-reaction and reaction-to-precursor edges. The first returned pathway is an example. A pathway score was unavailable.
+
+A7 has zero returned pathways. Its three separate one-step branches appear as direct disconnections of A7 in the raw search graph. Each uses the same amine fragment plus an acid chloride, a carboxylic acid or a methyl ester. In all three alternatives the purinone already carries N–CHF₂. Both precursor nodes in each pair were nonterminal with no positive purchase price. A7 therefore has no complete predicted route in this search. This result leaves its experimental feasibility open.
+
+The literal string C(F)F occurs in 591 of the 697 A7 reaction strings. Seven apparent gains of that text are changes in how the existing N–CHF₂ group is written, from FC(F)n1… on the left to …n1C(F)F on the right. Other parts of those molecules can change. Text matching alone can miss equivalent SMILES.
+
+In a separate local check, RDKit 2026.09.3 parsed the reactant side and product side of all 697 A7 reactions (1,394 parsed sides). The N–CHF₂ SMARTS query [#7]-[C;X4;H1](F)F returned one match on each side in 591 reactions and none on either side in 106 reactions. No reaction had a net gain of this motif. No reaction had a populated mapped_smiles field. Motif counts cannot prove atom-by-atom retention or exclude a simultaneous loss and gain in an unmapped equation.
+
+Differences in source wording
+
+The A7 and A8 summaries use 3,4-substitution in some labels. In the stored benzyl-ring SMILES Cc1cc(X)ccc1X, numbering from the carbon bonded to the benzylic group gives 2,5 as the lower locants. The site uses the stored structures and avoids the conflicting locants. The A8 terminal material O=C(Br)CBr is bromoacetyl bromide. The terminal-material line in the A8 summary calls it dibromoacetyl bromide, while the reaction string and the step explanation agree with bromoacetyl bromide.
+
+Verification covered the identities encoded in the route data, tree relationships, route totals and terminal metadata. It did not include a separate chemical redrawing of SVG paths, a new retrosynthetic search, vendor checks, reaction-condition recommendations or experimental validation.
+
+{
+  "node": "v24.24.0",
+  "rdkit": "2026.09.3",
+  "structuresSHA256": "2f134fcf99fdc85b6edc9569d0171a519c5f6a322e6a61e204f87621c490b7ac",
+  "report": [
+    {
+      "id": "AC-5216",
+      "rawSHA256": "6a82126827a52a4d06a66af70f23630a6fbe0da17de934f04b211b948034e5ae",
+      "chemicals": 2244,
+      "reactions": 3344,
+      "paths": 200,
+      "complete": 200,
+      "leafCount": 910,
+      "displayedReactionsVerified": 4,
+      "coverage": "pathway 1"
+    },
+    {
+      "id": "A3",
+      "rawSHA256": "24b9f28d397cbafc72f263349a9ab7364e037f09c7c450e2b696802fcabdb593",
+      "chemicals": 628,
+      "reactions": 829,
+      "paths": 200,
+      "complete": 200,
+      "leafCount": 1170,
+      "displayedReactionsVerified": 4,
+      "coverage": "pathway 1"
+    },
+    {
+      "id": "A7",
+      "rawSHA256": "997836e91fa75b9268dfc9c0e2c04925704fa94279756e9ce2e5ec0ef3b5167e",
+      "chemicals": 516,
+      "reactions": 697,
+      "paths": 0,
+      "complete": 0,
+      "leafCount": 0,
+      "displayedReactionsVerified": 3,
+      "coverage": "three separate direct branches",
+      "motifCheck": {
+        "smarts": "[#7]-[C;X4;H1](F)F",
+        "parsedReactionSides": 1394,
+        "histogram": {
+          "1 to 1": 591,
+          "0 to 0": 106
+        },
+        "netMotifGains": 0,
+        "apparentTextGainsWithEqualMotifCount": 7,
+        "mapped": 0
+      }
+    },
+    {
+      "id": "A8",
+      "rawSHA256": "c0840204fe461364317803cd1869a29f677dcb17375704910d1f7328876e3089",
+      "chemicals": 570,
+      "reactions": 737,
+      "paths": 200,
+      "complete": 200,
+      "leafCount": 873,
+      "displayedReactionsVerified": 3,
+      "coverage": "pathway 1"
+    },
+    {
+      "id": "A15",
+      "rawSHA256": "034d684a86ef65ea5868685595dc0144d6a6cfc51942149bd282309052280e71",
+      "chemicals": 622,
+      "reactions": 904,
+      "paths": 200,
+      "complete": 200,
+      "leafCount": 1088,
+      "displayedReactionsVerified": 5,
+      "coverage": "pathway 1"
+    }
+  ]
+}
