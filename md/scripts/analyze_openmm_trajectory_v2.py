@@ -13,8 +13,7 @@ Key corrections relative to the original analyzer:
 6. Tracks ligand COM distance to the fixed pocket center.
 7. Optionally tracks two user-defined ligand anchor groups.
 
-This script is intended for publication-grade analysis of A3, A7, AC-5216,
-and any additional retained candidate trajectories.
+This script is intended for analysis of A3, A7, AC-5216, and any additional retained candidate trajectories.
 """
 
 from __future__ import annotations

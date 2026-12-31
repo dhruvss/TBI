@@ -183,10 +183,6 @@ Initial potential energy: {initial_energy:.6f} kJ/mol
 Final potential energy: {final_energy:.6f} kJ/mol
 Energy change: {final_energy - initial_energy:.6f} kJ/mol
 
-Interpretation:
-This is an unrestrained pilot MD run intended to test short-timescale
-stability of the membrane-embedded TSPO-ligand system. It is not yet a
-long-timescale production replicate.
 """
 
     out_summary.write_text(summary)

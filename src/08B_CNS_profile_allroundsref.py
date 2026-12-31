@@ -22,8 +22,7 @@ AC_LOGD74  = 3.3
 AC_KI_NOTE = "Ki = 2.4 nM"
 AC_EDOCK   = "-6.228"      
 
-# R function of read.csv translated to Python that checks each round CSV for each column and places it along with master_stats.csv
-# AI was used to create this code snippet, taken from previous analysis.R
+
 def read_csv(path: str):
     with open(path, newline="") as f:
         txt = f.read()

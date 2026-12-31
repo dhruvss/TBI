@@ -15,8 +15,6 @@ This script:
     5. Centers the protein around the origin.
     6. Writes oriented protein PDB and oriented ligand SDF.
 
-This is a pragmatic first-pass orientation step for an AlphaFold-derived TSPO
-model when CHARMM-GUI/OPM orientation is unavailable.
 """
 
 from __future__ import annotations
