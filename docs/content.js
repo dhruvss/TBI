@@ -1,77 +1,77 @@
 const siteText = {
   "Overview": {
-    "Section label": "Computational neuroimaging",
+    "Section label": "Cheminformatics for traumatic brain injury.",
     "Title": "Designing TSPO",
     "Italic line": "PET tracers",
-    "Introduction": "Could changes to emapunil help image neuroinflammation after traumatic brain injury? Explore a computational screen of 1,922 analogs.",
+    "Introduction": "Could a cheminformatics pipeline develop novel PET tracers for improved traumatic brain injury neuroinflammation imaging? Take a tour of the final pipeline. ",
     "Walkthrough button": "Play walkthrough",
     "Preprint button": "Read preprint",
     "Finding label": "Main finding",
-    "Finding headline": "A7 led the screen. A key step is missing.",
-    "Finding": "A7 ranked first under all eight scoring scenarios. The synthesis search left one key question open. How can the difluoromethylated core be prepared?",
-    "Partitioning note": "Predicted brain partitioning for A7 relative to emapunil. Lower plasma exposure contributed to this ratio.",
-    "Contacts note": "Mean fixed-pocket contacts for A7, compared with 18.5 for emapunil across five simulations each.",
-    "Route note": "Complete routes for A7 in the ASKCOS search. Its experimental feasibility remains unknown."
+    "Finding headline": "A7 led the screen. How does that translate?",
+    "Finding": "A7 ranked first under all eight deterministic scoring scenarios. The retrosynthetic analysis presented a new question. How can the difluoromethylated oxopurine core be developed?",
+    "Partitioning note": "Predicted brain partition coefficient for A7 relative to the reference emapunil. Higher brain exposure coupled with lower plasma exposure contributed to this. ",
+    "Contacts note": "Mean fixed-pocket contacts for A7, compared with 18.5 for emapunil across five replicate MD simulations each.",
+    "Route note": "Complete routes for A7 in the ASKCOS search. Its experimental viability and validation remains unknown."
   },
   "Reference tracers": {
-    "Title": "Choosing a scaffold",
-    "Explanation": "Eight tracers offered possible starting points for imaging the translocator protein (TSPO). Seven had enough PET data for comparison. Emapunil (AC-5216) ranked first.",
+    "Title": "Choosing a reference scaffold",
+    "Explanation": "Eight second-generation TSPO tracers offered starting points for imaging the translocator protein (TSPO). Seven had sufficient PET/preclinical metrics for comparison. Emapunil (AC-5216) ranked first in the z-score.",
     "Viewer note": "Select a tracer under the model to compare structures. Isotope labels are omitted.",
-    "Below the animation": "The models show parent structures for comparison. The study used binding, lipophilicity and PET data alongside docking scores to choose the scaffold."
+    "Below the animation": "The models show reference structures for comparison. The study used binding, lipophilicity and PET kinetics alongside docking energies to choose the scaffold for systematic modification."
   },
   "Enumeration": {
     "Title": "Changing two sites",
-    "Explanation": "The screen varied the benzyl ring and a nitrogen substituent on the purinone core. The shared scaffold stays fixed as the new groups appear.",
-    "A3": "A3 replaces the N-methyl group with N–CH₂CF₃.",
-    "A7": "A7 adds two ring fluorines and changes N–CH₃ to N–CHF₂.",
-    "A8": "A8 introduces two chlorines on the benzyl ring.",
-    "A15": "A15 adds fluorine and a trifluoromethyl group to the benzyl ring.",
+    "Explanation": "Modifications were targeted towards the terminal benzyl ring and the heterocyclic nitrogen (N7') substituent on the oxopurine core. The AC-5216 (emapunil) scaffold stays fixed as new substituents are attached.",
+    "A3": "A3 replaces the 7' heterocyclic N-methyl substituent with N–CH₂CF₃.",
+    "A7": "A7 adds two ring fluorines on the 2' and 5' positions and changes N–CH₃ to N–CHF₂.",
+    "A8": "A8 introduces two chlorines on the 2' and 5' positions in the benzyl ring.",
+    "A15": "A15 adds fluorine and a trifluoromethyl substitution to the benzyl ring.",
     "Below the animation": "Each structure went through the same initial screen for central nervous system candidates."
   },
   "Screening": {
     "Section label": "Molecular descriptors & ADMET",
     "Title": "Screening the analogs",
-    "Before PBPK": "The CNS screen assessed size, polarity, lipophilicity, flexibility, predicted efflux and docking. Of the 22 entries that passed, 17 survived quality checks. Two were repeats.",
+    "Before PBPK": "The CNS high-throughput screen assessed size, polarity, lipophilicity, flexibility, predicted efflux and docking. Of the 22 entries that passed, 17 survived quality control checks. Two were duplicate compounds.",
     "After PBPK": "Transport and toxicity predictions helped determine which analogs advanced to molecular dynamics. An Ames alert weighed against advancing A6.",
-    "Compare heading": "All 15 analogs and the reference",
+    "Compare heading": "All 15 lead candidates vs. the reference",
     "Comparison note": "Choose a compound to see its structure. AC-5216 is the reference. The table shows one row per structure and retains the conflicting Ames results for A8.",
-    "A8 note": "The Ames prediction changed from positive to negative on a repeat run. Both runs flagged hERG II.",
-    "A6 note": "Despite ranking third by PBPK score, this analog did not advance to molecular dynamics because of a predicted mutagenicity concern.",
+    "A8 note": "The Ames prediction changed from positive to negative on a repeat run. ",
+    "A6 note": "Despite ranking third by PBPK score and passing the initial molecular descriptor screen, this analog did not advance to molecular dynamics because of a predicted mutagenicity concern.",
     "A7 note": "Both models gave an unfavorable blood–brain barrier prediction. PBPK modeling predicted a higher brain-to-plasma ratio than for AC-5216.",
-    "Guide": "Flags are pkCSM predictions. Mixed means the two models disagreed."
+    "Guide": "Flags are pkCSM predictions. Mixed means the two models were discordant."
   },
   "PBPK": {
-    "Title": "From vein to brain",
+    "Title": "The pharmacokinetic model",
     "Explanation": "After an intravenous dose, the tracer circulates through the heart and lungs. At brain capillaries, the blood–brain barrier regulates entry into tissue.",
-    "Interpretation": "The animation illustrates a possible crossing. The numbers come from PK-Sim. Neither establishes how fast the tracer crosses the barrier.",
-    "Below the animation": "Physiologically based pharmacokinetic (PBPK) modeling estimates concentrations in different parts of the body. A higher brain-to-plasma ratio can reflect lower plasma levels, higher brain levels or both. The marker’s path and speed are illustrative and identical for all compounds."
+    "Interpretation": "The animation illustrates a crossing past the blood-brain barrier after a microdose. The numbers come from PK-Sim. ",
+    "Below the animation": "Physiologically based pharmacokinetic (PBPK) modeling estimates concentrations of tracer within different parts of the body. A higher brain-plasma ratio can reflect lower plasma levels, higher brain levels or both. The marker’s path and speed are illustrative and identical for all compounds."
   },
   "Molecular dynamics": {
     "Title": "Inside the pocket",
-    "Pilot description": "Step through a 1 ns pilot simulation to see how emapunil moves relative to nearby TSPO residues.",
-    "A7 description": "The A7 docking model shows where the ligand sits relative to TSPO. The labels show distances between nearby heavy atoms.",
+    "Pilot description": "Move through a 1 ns pilot simulation visualization to see how emapunil moves relative to nearby TSPO residues.",
+    "A7 description": "The A7 docking pose shows where the ligand (A7) sits relative to the central pocket of TSPO. The labels show distances between nearby heavy atoms/amino acid residues.",
     "Pilot note": "This pilot is separate from the 25 production runs. Frames are 15 ps apart.",
-    "Docking note": "This is a static prediction. Switch to the pilot to inspect a sampled trajectory.",
-    "Below the animation": "The final comparison used five 10 ns trajectories per compound. Contact counts measure short-term association. Binding affinity remains unmeasured."
+    "Docking note": "This is a static prediction and provides a stable energy value assumed according to the pose. Switch to the pilot to inspect a sampled trajectory.",
+    "Below the animation": "The final comparison used five 10 ns replicate trajectories per compound. Contact counts measure short-term association. Binding affinity has not been experimentally validated."
   },
   "Retrosynthesis": {
-    "Title": "Tracing the route back",
+    "Title": "Outlining potential synthesis",
     "Explanation": "Follow the branches from target to precursors. Select a structure to inspect it.",
     "Completeness": "A predicted route counted as complete when every leaf in the saved search was marked terminal and had a positive purchase price. Availability and synthesis still require experimental follow-up.",
-    "AC-5216 route note": "The search starts from a late amide coupling. The advanced chloro purinone and its N-alkylation need experimental confirmation.",
-    "A3 route note": "The proposed trifluoroethylation could occur at different nitrogen sites. Its selectivity still needs testing.",
-    "A7 route note": "Each alternative starts with the N–CHF₂ group already in place. The search did not resolve how to prepare this core.",
-    "A8 route note": "The proposed N-alkylation joins a bulky bromoamide to the purinone. The selectivity of this step remains untested.",
+    "AC-5216 route note": "The search starts from a late amide coupling. The advanced chloro purinone and its N-alkylation need experimental confirmation, however is consistent with Zhang et al. - the initial synthesis scheme for desmethyl AC-5216.",
+    "A3 route note": "The proposed trifluoroethylation could occur at different nitrogen sites (7' and 9') in the purinone core. Its regioselectivity still needs testing.",
+    "A7 route note": "Each alternative starts with the N–CHF₂ group already in place. The search did not resolve how to prepare this core from buyable terminals.",
+    "A8 route note": "The proposed N-alkylation joins a bulky bromoamide to the purinone. The regioselectivity of this step remains unvalidated.",
     "A15 route note": "The amine and acid branches converge at the amide coupling. Selective formation of the substituted benzylamine needs confirmation."
   },
   "Candidates": {
-    "AC-5216 headline": "Emapunil",
+    "AC-5216 headline": "Emapunil - the reference",
     "AC-5216 description": "The reference had the shortest mean distance to the pocket center. It remained on the Pareto front alongside A7.",
     "A3 headline": "A high exposure score",
     "A3 description": "A3 ranked second in the weighted pharmacokinetic screen. It retained at least ten pocket contacts in only 54% of frames on average.",
     "A7 headline": "The computational lead",
     "A7 description": "A7 ranked first under all eight weighting schemes. It also averaged more pocket contacts than AC-5216. The search left a key synthesis step unresolved.",
-    "A8 headline": "Mixed predictions",
+    "A8 headline": "Discordant predictions",
     "A8 description": "A8 retained at least ten contacts in 86% of frames on average. Both screening models supported brain penetration under the study criteria. The Ames prediction changed on a repeat run.",
     "A15 headline": "A branched synthesis",
     "A15 description": "A15 had a higher weighted score than AC-5216 but a larger mean distance to the pocket center. Its proposed synthesis joins two independently prepared fragments.",
@@ -92,11 +92,11 @@ const siteText = {
     "Question 4": "How did kinetics and toxicity affect selection?",
     "Answer 4": "Plasma-input Logan plots examined the internal consistency of simulated kinetics for A3, A6 and A7. The subsequent ADMET review preserved conflicting predictions. An Ames alert contributed to deprioritizing A6. A8 advanced with discordant repeat Ames predictions.",
     "Question 5": "How was pocket association tested?",
-    "Answer 5": "Each compound underwent five 10 ns OpenMM simulations in a POPC membrane with TIP3P water and 0.15 M NaCl. The analysis measured mean fixed-pocket contacts within 4 Å, mean distance from the ligand center of mass to the pocket center, and the fraction of frames with at least ten contacts.",
+    "Answer 5": "Each compound underwent five 10 ns OpenMM simulations in a POPC membrane with TIP3P water and 0.15 M NaCl at 7.4 pH for physiological accuracy. The analysis measured mean fixed-pocket contacts within 4 Å, mean distance from the ligand center of mass to the pocket center, and the fraction of frames with at least ten contacts.",
     "Question 6": "How were replicates compared?",
-    "Answer 6": "Each independent trajectory supplied one observation. Exploratory Kruskal–Wallis tests compared the five groups. Two-sided Mann–Whitney tests compared each analog with AC-5216. Holm adjustment controlled the four comparisons within each endpoint. The analysis also reported Cliff’s delta and Hedges’ g.",
+    "Answer 6": "Each independent trajectory supplied one observation. Exploratory Kruskal–Wallis tests compared the five groups, however were not involved in final statistics and were merely comparative. Two-sided Mann–Whitney U tests compared each analog with AC-5216. Holm correction controlled the four comparisons' p-values within each endpoint. The analysis also reported Cliff’s delta and Hedges’ g.",
     "Question 7": "What did the synthesis search establish?",
-    "Answer 7": "One ASKCOS Monte Carlo tree search per compound worked backward from the target. A route counted as complete only if every leaf was a terminal chemical with a positive listed price. Model scores and catalog entries cannot establish experimental feasibility or radiolabeling compatibility.",
+    "Answer 7": "One ASKCOS Monte Carlo tree search per compound worked backward from the target. A route counted as complete only if every leaf was a terminal chemical with a listed price. Model scores and catalog entries cannot establish experimental feasibility or radiolabeling compatibility.",
     "Question 8": "How were tradeoffs compared?",
     "Answer 8": "The Pareto comparison favored higher weighted score, more contacts, more frames with ten or more contacts, and shorter pocket distance. One compound dominated another if it was at least as favorable on all four point estimates and better on one or more. ADMET and synthesis remained separate considerations.",
     "Study heading": "Study design",
@@ -108,10 +108,10 @@ const siteText = {
     "Trees": "The route viewer shows the first returned complete route for each compound where available. A7 has three alternative one-step branches. Select a molecule for its chemical representation. The saved search supplied no ranking score for the displayed complete pathways."
   },
   "Results": {
-    "Section label": "Study findings",
+    "Section label": "Key study findings",
     "Title": "A7 and the tradeoff",
     "Introduction": "A7 combined the highest weighted exposure score with the most pocket contacts. Its synthetic route remains unresolved.",
-    "Exposure heading": "Predicted brain partitioning",
+    "Exposure heading": "Predicted CNS exposure and partitioning",
     "Partitioning": "A7 ranked first across the baseline, equal weighting and six tests that each omitted one component. Its predicted brain partition coefficient was 5.4 times the reference value. Much of this difference came from lower simulated plasma exposure.",
     "Exposure note": "AUC represents total exposure over the simulation. Partition ratios alone cannot establish blood–brain barrier permeability.",
     "MD heading": "Short-term pocket association",
@@ -122,7 +122,7 @@ const siteText = {
     "Synthesis": "ASKCOS returned 200 complete predicted routes each for A3, A8, A15 and AC-5216. None of the A7 branches resolved preparation of the N-difluoromethylated core. The Pareto comparison excluded synthetic accessibility and toxicity."
   },
   "Data": {
-    "Section label": "Study archive",
+    "Section label": "Study archive and supplementary data",
     "Title": "Data and figures",
     "Introduction": "Download the comparison shown here or explore the original analysis files.",
     "Candidate comparison · CSV note": "Five compounds, exposure metrics, MD means and SDs, and complete-route counts.",
